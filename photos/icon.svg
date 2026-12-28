@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#1f2f57"/>
+  <g fill="#fbf3e4">
+    <g id="side">
+      <path d="M30 30C24 33 14 32 8 26C4 22 3 15 4 8L9 15L11 5L16 14L20 5L22 15L27 10C25 17 26 22 31 25Z"/>
+      <path d="M27 31L16 35C17 40 23 40 27 36Z"/>
+    </g>
+    <use href="#side" transform="matrix(-1 0 0 1 64 0)"/>
+    <path d="M26 26H38C40 32 39 37 38 42C42 47 41 59 32 59C23 59 22 47 26 42C25 37 24 32 26 26Z"/>
+  </g>
+  <g fill="#a3283a"><circle cx="28.500" cy="52" r="1.900"/><circle cx="35.500" cy="52" r="1.900"/></g>
+</svg>
