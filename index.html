@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- The picture in the browser tab. For the big S, change icon.svg to icon-s.svg -->
+<link rel="icon" href="photos/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="photos/icon.png">
+<title>Sterling Lloyd portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- COLORS: change these and the whole site changes ---------- */
+:root {
+    color-scheme: light;
+    --bg: #dcc8a3;        /* tan paper */
+    --panel: #f6edda;     /* cards */
+    --line: #1f2f57;      /* borders and buttons (navy) */
+    --text: #2a1a16;      /* main text */
+    --muted: #5d463a;     /* quieter text */
+    --accent: #a3283a;    /* links and open folders (red) */
+    --light: #fbf3e4;     /* text on navy or on the banner */
+    --grid: 31 47 87;     /* color of the paper grid */
+    --gutter: max(5vw, 16px);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    /* Drafting paper: thin lines every 10px, stronger ones every 50px */
+    background:
+        linear-gradient(rgb(var(--grid) / .24) 1px, transparent 1px) 0 0 / 50px 50px,
+        linear-gradient(90deg, rgb(var(--grid) / .24) 1px, transparent 1px) 0 0 / 50px 50px,
+        linear-gradient(rgb(var(--grid) / .09) 1px, transparent 1px) 0 0 / 10px 10px,
+        linear-gradient(90deg, rgb(var(--grid) / .09) 1px, transparent 1px) 0 0 / 10px 10px,
+        var(--bg);
+    color: var(--text);
+    font: 17px/1.55 Archivo, Arial, sans-serif;
+}
+
+img { display: block; width: 100%; object-fit: cover; }
+h1, h2, h3, p { margin: 0; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+
+/* ---------- TOP: your name and LinkedIn ---------- */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px var(--gutter);
+    border-bottom: 2px solid var(--line);
+}
+.name {
+    font-size: clamp(32px, 5vw, 46px);
+    font-weight: 400;
+    line-height: 1.15;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;     /* how thick the line is */
+    text-underline-offset: 0.16em;      /* gap between name and line */
+    text-decoration-skip-ink: none;     /* line runs straight through the g and y */
+}
+.icon { flex: none; padding: 9px; background: var(--line); }
+.icon:hover { background: var(--accent); }
+.icon img { width: 30px; height: 30px; object-fit: contain; }
+
+/* ---------- BOTTOM BANNER: jet and flag ---------- */
+.banner { position: relative; border-top: 2px solid var(--line); color: var(--light); }
+.banner > img { height: clamp(240px, 38vh, 400px); object-position: 70% 60%; }
+/* Soft shade that keeps your name readable over the picture */
+.banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, rgb(42 17 24 / .75), rgb(42 17 24 / 0) 65%);
+}
+.banner div { position: absolute; left: 0; top: 0; padding: clamp(24px, 4vw, 48px) var(--gutter); }
+.banner .name { font-size: clamp(36px, 6vw, 56px); }
+.banner p + p { margin-top: 10px; font-size: 19px; }
+
+/* ---------- SECTIONS: all on one page ---------- */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.page { display: block; max-width: 1240px; padding: 44px var(--gutter) 64px; }
+main { overflow-x: clip; }
+.page.enter { animation: page-in .5s ease-out; }
+@keyframes page-in {
+    from { transform: translateX(80px); opacity: 0; }
+}
+.page h2 { margin-bottom: 18px; font-size: 32px; line-height: 1.1; }
+
+
+
+/* ---------- PROJECTS: small tabs on the left, preview on the right ---------- */
+#projects { max-width: 1500px; padding-block: 28px 48px; }
+.browse { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; min-height: clamp(460px, 70vh, 780px); }
+.title-row { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-bottom: 12px; }
+.title-row h2 { margin: 0; }
+#close-project { min-height: 44px; padding: 0 18px; border: 0; border-radius: 0; background: var(--line); color: var(--light); font: 600 16px Archivo, Arial, sans-serif; cursor: pointer; }
+#close-project:hover { background: var(--accent); }
+
+/* Your text, right on the paper */
+.intro { padding: 8px 0 0 32px; font: 19px/30px 'IBM Plex Mono', Consolas, monospace; }
+.intro p { max-width: 36em; margin-bottom: 20px; }
+.intro .big-line { font-size: clamp(28px, 4vw, 44px); font-weight: 600; line-height: 1.2; }
+.tabs { display: flex; flex-direction: column; gap: 10px; }
+.tabs button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px 0 0;
+    border: 2px solid var(--line);
+    border-radius: 14px;   /* bigger is rounder, 0 is square */
+    overflow: hidden;
+    background: var(--panel);
+    color: var(--text);
+    font: 600 17px/1.2 Archivo, Arial, sans-serif;
+    text-align: left;
+    cursor: pointer;
+}
+.tabs img { flex: none; width: 84px; height: 64px; }
+.tabs button.on { background: var(--line); color: var(--light); }
+
+.preview {
+    display: flex;
+    flex-direction: column;
+    height: clamp(460px, 70vh, 780px);
+    border: 2px solid var(--line);
+    background: var(--panel);
+}
+.show { flex: 1; min-height: 0; overflow-y: auto; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; border-top: 2px solid var(--line); }
+.links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    background: var(--line);
+    color: var(--light);
+    font-weight: 600;
+    text-decoration: none;
+}
+.links a:hover { background: var(--accent); }
+.site { width: 100%; height: 100%; overflow-y: auto; border: 0; background: #fff url(photos/husl-site.jpg) top / 100% auto no-repeat; }
+
+/* HUSL and HART: one big view, with small ones to pick from */
+.gallery { display: grid; grid-template-columns: minmax(0, 1fr) 132px; grid-template-rows: minmax(0, 1fr); gap: 8px; padding: 8px; overflow: hidden; }
+.gallery > img { height: 100%; min-height: 0; object-fit: contain; background: #17213d; }
+.gallery .picks { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.gallery button { position: relative; flex: 1; max-height: 132px; min-height: 0; padding: 0; border: 0; background: var(--line); cursor: pointer; }
+.gallery button img { position: absolute; inset: 0; height: 100%; }
+.gallery button.on { box-shadow: 0 0 0 4px var(--accent); }
+.gallery figure { display: flex; flex-direction: column; margin: 0; min-height: 0; background: #17213d; }
+.gallery .big { flex: 1; width: 100%; min-height: 0; object-fit: contain; }
+/* Play triangle on video thumbnails */
+.picks [data-video]::after {
+    content: "";
+    position: absolute;
+    left: calc(50% - 9px);
+    top: calc(50% - 13px);
+    border: 13px solid transparent;
+    border-left: 20px solid var(--light);
+    border-right: 0;
+    filter: drop-shadow(0 0 3px #000);
+}
+.gallery figcaption { display: grid; align-items: center; min-height: 64px; padding: 8px 14px; background: var(--line); color: var(--light); font-weight: 600; line-height: 1.3; }
+.gallery figcaption a { color: var(--light); }
+.wide-picks { grid-template-columns: minmax(0, 1fr) 216px; }
+.wide-picks .picks { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: auto; align-content: start; gap: 8px; padding: 4px; overflow-y: auto; }
+.wide-picks button { height: 59px; }
+/* On computers, the box grows so every small photo shows */
+@media (min-width: 641px) {
+    .preview:has(.wide-picks) { height: auto; min-height: clamp(460px, 70vh, 780px); }
+    .wide-picks { flex: 1 0 auto; }
+    .wide-picks .picks { overflow: visible; }
+    .wide-picks figure { height: 0; min-height: 100%; }
+}
+.wide-picks h3 { grid-column: 1 / -1; align-self: end; margin: 0; font-size: 16px; line-height: 1.2; }
+.about { padding: 12px 16px; border-top: 2px solid var(--line); }
+
+.this-site { display: grid; place-items: center; }
+.this-site p { font-size: clamp(36px, 6vw, 56px); }
+
+/* Resume */
+.resume-tab { margin-top: 14px; }
+.resume { max-width: 900px; padding: 24px clamp(18px, 4vw, 40px) 32px; font-size: 16px; }
+.resume h3 { margin: 0 0 4px; font-size: 28px; line-height: 1.15; }
+.resume h4 { margin: 24px 0 10px; padding-bottom: 4px; border-bottom: 2px solid var(--line); font-size: 19px; line-height: 1.2; }
+.resume p { margin-bottom: 8px; }
+.resume ul { margin: 6px 0 0; padding-left: 20px; }
+.resume li { margin-bottom: 5px; }
+.job { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; margin-top: 14px; }
+
+/* Go-kart folders inside the preview */
+#peek { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(130px, 1fr); gap: 8px; padding: 8px; }
+#peek a { position: relative; background: var(--line); color: var(--light); text-decoration: none; }
+#peek img { position: absolute; inset: 0; height: 100%; }
+#peek span { position: absolute; inset: auto 0 0; padding: 7px 10px; background: rgb(31 47 87 / .88); font-weight: 600; line-height: 1.2; }
+#peek a:hover, #peek a:focus-visible { outline: 4px solid var(--accent); outline-offset: 0; }
+#peek a:hover span { background: var(--accent); }
+
+/* ---------- FOLDERS ---------- */
+[hidden] { display: none !important; }
+.up { display: inline-block; padding: 10px 0; font-weight: 600; }
+.wide { max-width: 1500px; padding-top: 28px; }
+.heading { margin-bottom: 18px; }
+.heading h2 { margin-bottom: 6px; }
+.heading p { max-width: 70ch; }
+#folders button, #desk button, #desk .button, #desk select {
+    border: 0;
+    border-radius: 0;
+    color: var(--text);
+    font: 600 15px Archivo, Arial, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+#folders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cell { display: flex; flex-direction: column; position: relative; padding: 0; background: var(--panel); box-shadow: 0 0 0 2px var(--line); text-align: left; }
+.cell img { aspect-ratio: 4 / 3; }
+.cell:hover img { opacity: .8; }
+.label { display: flex; width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 10px; padding: 10px 12px; }
+.label strong { font-size: 17px; }
+.label small { color: var(--muted); font-size: 14px; font-weight: 400; }
+.cell.on { outline: 4px solid var(--accent); }
+/* Once a folder is open, the cells shrink into a row of tabs */
+#folders.small { grid-template-columns: repeat(9, 1fr); gap: 8px; }
+.small .cell img { aspect-ratio: 16 / 9; }
+.small .label { padding: 6px 8px; }
+.small .label strong { font-size: 14px; line-height: 1.25; }
+.small .label small { display: none; }
+#hint { margin: 12px 0; color: var(--muted); font-size: 15px; }
+
+/* ---------- OPEN FOLDERS: side by side ---------- */
+#desk { display: flex; gap: 12px; overflow-x: auto; }
+.panel { flex: 1 0 min(100%, 340px); border: 2px solid var(--line); background: var(--panel); outline: none; }
+.top { display: flex; align-items: center; justify-content: space-between; padding: 6px 6px 6px 14px; }
+.top h3 { font-size: 20px; }
+#desk button, #desk .button, #desk select { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; background: var(--line); color: var(--light); }
+#desk button:hover, #desk .button:hover { background: var(--accent); }
+#desk button:disabled { opacity: .45; cursor: default; }
+.view { height: clamp(280px, 56vh, 640px); background: #17213d; }
+.view img, .view video { width: 100%; height: 100%; object-fit: contain; }
+/* Text folders, like Electrical breakdown */
+.note { padding: 4px 14px 18px; overflow-x: auto; font: 16px/1.5 'IBM Plex Mono', Consolas, monospace; }
+.note h4 { margin: 14px 0 8px; font-size: 18px; }
+.note p { margin-bottom: 10px; }
+.note mark { padding: 3px 6px; background: #ffe14d; color: #1a1a1a; font-size: 18px; font-weight: 600; line-height: 1.75; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.note table { width: 100%; border-collapse: collapse; }
+.note th, .note td { padding: 8px 10px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.note th { background: var(--line); color: var(--light); }
+.caption { padding: 10px 14px; font-size: 16px; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 14px 10px; }
+.strip { position: relative; display: flex; gap: 6px; overflow-x: auto; padding: 4px 14px 14px; }
+#desk .strip button { position: relative; flex: none; width: 84px; height: 63px; padding: 0; background: var(--line); }
+.strip img { width: 84px; height: 63px; opacity: .65; }
+.strip .on img, .strip button:hover img { opacity: 1; }
+.strip .on { outline: 3px solid var(--accent); }
+.strip .video::after {
+    content: "";
+    position: absolute;
+    left: 33px;
+    top: 20px;
+    border: 12px solid transparent;
+    border-left: 19px solid var(--light);
+    border-right: 0;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .page.enter { animation: none; }
+}
+
+/* ---------- PHONES ---------- */
+@media (max-width: 640px) {
+    .browse { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .intro { padding: 12px 0 0; font-size: 17px; line-height: 28px; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .tabs button { gap: 7px; padding-right: 3px; font-size: 14px; }
+    .tabs img { width: 50px; height: 56px; }
+    .resume-tab { margin-top: 0; }
+    #peek { grid-auto-rows: 110px; }
+    #peek span { padding: 5px 7px; font-size: 14px; }
+    .gallery { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) 64px; }
+    .gallery .picks { flex-direction: row; }
+    /* Phones: show everything in full instead of small scroll boxes */
+    .preview { height: auto; }
+    .show { flex: none; overflow: visible; }
+    #husl-views { height: 420px; overflow: hidden; }
+    .wide-picks { grid-template-rows: 400px auto; }
+    .wide-picks .picks { overflow: visible; }
+    .this-site { padding: 48px 16px; }
+    .banner::before { background: linear-gradient(rgb(42 17 24 / .8), rgb(42 17 24 / .35) 45%, transparent 70%); }
+    .wide-picks .picks { grid-template-columns: repeat(4, 1fr); }
+    .wide-picks button { height: 52px; }
+    #folders { gap: 8px; }
+    #folders.small { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .label { padding: 7px 8px; }
+    .label strong { font-size: 15px; line-height: 1.25; }
+    .small .label { padding: 5px 6px; }
+    .small .label strong { font-size: 13px; overflow-wrap: anywhere; }
+    .panel { flex-basis: 88%; }      /* swipe sideways between open folders */
+    .view { height: 46vh; }
+}
+</style>
+</head>
+<body>
+
+
+
+<header>
+    <h1 class="name">Sterling Lloyd</h1>
+    <a class="icon" href="https://www.linkedin.com/in/sterlingdalloyd" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><img src="photos/linkedin.svg" alt=""></a>
+</header>
+
+<main>
+    <section id="projects" class="page">
+        <div class="title-row">
+            <h2>My Projects</h2>
+            <button id="close-project" hidden>Close</button>
+        </div>
+        <!-- To add a project: copy a tab and a preview, and give both the same new data-id -->
+        <div class="browse">
+            <div class="tabs">
+                <button data-id="kart"><img src="photos/go-kart.svg" alt=""><span>Go-Kart</span></button>
+                <button data-id="foundry"><img src="photos/foundry-polished.jpg" alt=""><span>Apprenticeship</span></button>
+                <button data-id="husl"><img src="photos/husl-drone.jpg" alt=""><span>HUSL Research</span></button>
+                <button data-id="hart"><img src="photos/hart-team.jpg" alt=""><span>HART</span></button>
+                <button data-id="wheels"><img src="photos/project-1.svg" alt=""><span>Training Wheels Portfolio</span></button>
+                <button data-id="resume" class="resume-tab"><img src="photos/resume.svg" alt=""><span>Resume</span></button>
+            </div>
+
+            <!-- YOUR TEXT: shows when no project is open. Add as many <p> lines as you want -->
+            <div class="intro">
+                <p class="big-line">Hi, I'm Sterling.</p>
+                <p>I've worked with humanoid robots, drones ending the year of 2026, I've got a go-kart project whilst I apprentice at a foundry.</p>
+                <p>updated 12/28/26.</p>
+            </div>
+
+            <div class="preview" data-id="kart" hidden>
+                <div class="show" id="peek"></div>
+                <div class="links"><a href="#go-kart">Open the go-kart folders</a></div>
+            </div>
+
+            <div class="preview" data-id="foundry" hidden>
+                <div class="show gallery wide-picks">
+                    <figure>
+                        <img class="big" src="photos/foundry-polished.jpg" alt="A leg after polishing">
+                        <video class="big" controls playsinline preload="none" hidden></video>
+                        <figcaption>A leg after polishing</figcaption>
+                    </figure>
+                    <!-- Each photo's label is its alt text. A video also needs data-video -->
+                    <div class="picks">
+                        <h3>At the foundry</h3>
+                        <button><img src="photos/foundry-mold.jpg" alt="A mold, strapped shut"></button>
+                        <button><img src="photos/foundry-molds-plaster.jpg" alt="Sealing the molds"></button>
+                        <button><img src="photos/foundry-molds-ready.jpg" alt="Molds lined up for the pour"></button>
+                        <button data-video="videos/foundry-molds-video.mp4"><img src="photos/foundry-molds-video.jpg" alt="Video: the molds in the yard"></button>
+                        <button><img src="photos/foundry-suited-up.jpg" alt="Suited up in leathers"></button>
+                        <button data-video="videos/foundry-temperature.mp4"><img src="photos/foundry-temperature.jpg" alt="Video: checking the temperature of the molten metal"></button>
+                        <button data-video="videos/foundry-filled.mp4"><img src="photos/foundry-filled.jpg" alt="Video: the molds, filled"></button>
+                        <button><img src="photos/foundry-raw.jpg" alt="The legs, fresh out of the molds"></button>
+                        <button><img src="photos/foundry-cleaned.jpg" alt="The legs after cleaning up the metal"></button>
+                        <button><img src="photos/foundry-cleaned-above.jpg" alt="The set from above"></button>
+                        <button class="on"><img src="photos/foundry-polished.jpg" alt="A leg after polishing"></button>
+                        <button><img src="photos/foundry-welding.jpg" alt="The welding area"></button>
+                    </div>
+                </div>
+                <div class="about">
+                    <p>I found a <a href="#go-kart">go-kart</a> frame on Facebook Marketplace, but I didn't have the space or tools to weld. A local makerspace pointed me to a foundry, and we made a deal: I help with their projects, and they give me space, tools and guidance. On the side I do foundry work, pouring molten metal.</p>
+                </div>
+            </div>
+
+            <div class="preview" data-id="husl" hidden>
+                <div class="show gallery" id="husl-views">
+                    <!-- The real website, live inside the page -->
+                    <iframe class="screen site" src="https://dbkrobotics.github.io/husl-uhart/index.html" title="HUSL lab website" loading="lazy"></iframe>
+                    <img class="screen" src="photos/husl-drone.jpg" alt="HUSL hexacopter drone on a bench beside a research poster" hidden>
+                    <img class="screen" src="photos/husl-lab.jpg" alt="Soldering bench and drones in the HUSL lab" hidden>
+                    <div class="picks">
+                        <button class="on"><img src="photos/husl-site.jpg" alt="Lab website"></button>
+                        <button><img src="photos/husl-drone.jpg" alt="Hexacopter drone"></button>
+                        <button><img src="photos/husl-lab.jpg" alt="HUSL lab"></button>
+                    </div>
+                </div>
+                <div class="about"><p><strong>Project lead:</strong> <a href="https://www.linkedin.com/in/dongbin-kim/" target="_blank" rel="noopener">Dr. Dongbin Kim</a></p></div>
+                <div class="links">
+                    <a href="https://dbkrobotics.github.io/husl-uhart/index.html" target="_blank" rel="noopener">Lab website</a>
+                    <a href="https://www.youtube.com/watch?v=VnDfIHZTLJs" target="_blank" rel="noopener">Watch the demo</a>
+                </div>
+            </div>
+
+            <div class="preview" data-id="hart" hidden>
+                <div class="show gallery wide-picks">
+                    <figure>
+                        <img class="big" src="photos/hart-team.jpg" alt="The HART group at a NASA Connecticut Space Grant event">
+                        <figcaption>The HART group at a NASA Connecticut Space Grant event</figcaption>
+                    </figure>
+                    <!-- Each photo's label is its alt text -->
+                    <div class="picks">
+                        <h3>The team</h3>
+                        <button class="on"><img src="photos/hart-team.jpg" alt="The HART group at a NASA Connecticut Space Grant event"></button>
+                        <button><img src="photos/hart-standing.jpg" alt="The full robot on its hoist"></button>
+                        <button><img src="photos/hart-lab.jpg" alt="Working on the robot in the lab"></button>
+                        <button data-link="https://lnkd.in/p/gcWj9Cad" data-link-text="See Dennis's post"><img src="photos/hart-event.jpg" alt="At the NASA Connecticut Space Grant Consortium, where the group presented Kinematic Reconfigurable Link Development for Humanoid's Task Execution Capability Improvement"></button>
+                        <button><img src="photos/hart-poster.jpg" alt="The group's research poster at the NASA Connecticut Space Grant Consortium"></button>
+                        <button><img src="photos/hart-robot.jpg" alt="The robot on its cart"></button>
+                        <button><img src="photos/hart-car.jpg" alt="The robot in a driver's seat"></button>
+                        <h3>My part</h3>
+                        <button><img src="photos/hart-sketch-measure.jpg" alt="Measuring the robot's hip for the mount"></button>
+                        <button><img src="photos/hart-sketch-shape.jpg" alt="Sketching the mount onto the hip"></button>
+                        <button><img src="photos/hart-mount.jpg" alt="The 3D-printed mount"></button>
+                        <button><img src="photos/hart-mount-above.jpg" alt="The 3D-printed mount from above"></button>
+                        <button><img src="photos/hart-mount-rope.jpg" alt="The part I was assigned to make for the humanoid robot, to hang it up"></button>
+                        <button><img src="photos/hart-mount-on-robot.jpg" alt="Final prototype on the robot's body. It was then re-printed in full-infill carbon fiber"></button>
+                    </div>
+                </div>
+                <div class="about">
+                    <p>I shadowed this group for 4 months. <a href="https://lnkd.in/p/g8xiZuyZ" target="_blank" rel="noopener">Watch the video post on LinkedIn</a></p>
+                    <p><strong>My part:</strong> The mount was my first 3D design from start to finish. I made it in SolidWorks, taught by Temi and Dennis.</p>
+                    <p><strong>Leading researchers:</strong> <a href="https://www.linkedin.com/in/dennis-tekyi-b195b9374/" target="_blank" rel="noopener">Dennis Tekyi</a>, <a href="https://www.linkedin.com/in/oluwatemisola-sosanya-57668731b/" target="_blank" rel="noopener">Oluwatemisola Sosanya</a>, <a href="https://www.linkedin.com/in/kiwon-sohn-37b19018/" target="_blank" rel="noopener">Kiwon Sohn</a> and <a href="https://www.linkedin.com/in/sitara-swaby/" target="_blank" rel="noopener">Sitara Swaby</a></p>
+                </div>
+            </div>
+
+            <div class="preview" data-id="wheels" hidden>
+                <div class="show this-site"><p>This site</p></div>
+                <div class="links"><a href="https://github.com/drake0412/drake" target="_blank" rel="noopener">View on GitHub</a></div>
+            </div>
+
+            <div class="preview" data-id="resume" hidden>
+                <div class="show">
+                    <article class="resume">
+                        <h3>Sterling Drake Lloyd</h3>
+                        <p>Montclair, New Jersey | <a href="https://www.linkedin.com/in/sterlingdalloyd" target="_blank" rel="noopener">linkedin.com/in/sterlingdalloyd</a></p>
+                        <p><em>My objective is to be on the forefront of assistive technology.</em></p>
+
+                        <h4>Education</h4>
+                        <div class="job"><strong>University of Hartford, West Hartford, CT</strong><span>Fall 2025 – Spring 2026</span></div>
+                        <p>Coursework toward a B.S. in Electromechanical Engineering Technology</p>
+
+                        <h4>Professional Experience</h4>
+                        <div class="job"><strong>IT Lead | Independent Home Health Care (IHHC), Harris County, TX</strong><span>2023 – 2025</span></div>
+                        <ul>
+                            <li>Installed and maintained company servers over two years; updated infrastructure as part of a technical modernization plan presented directly to company leadership
+                                <ul>
+                                    <li>Learned multiple new programming languages and syntaxes during server upgrade projects (Ubuntu Server, AWS)</li>
+                                    <li>Designed a rewards-based training program to drive adoption of new company-wide communication software</li>
+                                </ul>
+                            </li>
+                            <li>Founded and filled the Helpdesk position, serving as the primary point of contact for all internal technical issues
+                                <ul>
+                                    <li>Authored and enforced company-wide security policies; interviewed and onboarded employees on compliance procedures, and maintained detailed logs</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        <div class="job"><strong>Founding Member &amp; 1st Lab Manager | Hartford Ubiquitous Systems for Lives (HUSL), Drone Team</strong><span>Fall 2025 – Spring 2026</span></div>
+                        <ul>
+                            <li>Co-founded HUSL under Dr. Dongbin Kim; established the drone program from the ground up including designing the lab layout in Dana Hall (Room D313)
+                                <ul>
+                                    <li>Onboarded new members on UAV operations consisting of open-source flight mapping tools, and team GitHub workflows</li>
+                                    <li>Created and maintained lab documentation and organizational systems</li>
+                                    <li>Worked as a student supervisor/lab manager</li>
+                                </ul>
+                            </li>
+                            <li>Managed multiple mechanical, electrical, and software projects to construct, deploy, and repair drone platforms including quadcopters, hexacopters, octocopters, and FPV drones
+                                <ul>
+                                    <li>Built and deployed a custom drone with an Nvidia Jetson-enabled PIX4 flight controller, showcasing onboard machine learning for aerial computer vision applications</li>
+                                    <li>Self-taught ROS, C++ and Rust to develop autonomous flight systems, earning a position on the HART2 team</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        <div class="job"><strong>Student Researcher | Hartford Assistive Robotics Team (HART²), Humanoid Team</strong><span>Fall 2025 – Spring 2026</span></div>
+                        <ul>
+                            <li>Engineered the HART2 whole-body hoist system through multiple iterative design cycles, 3D printing, and stress testing. The system is currently deployed and operational, physically supporting the humanoid robot in the lab</li>
+                            <li>Contributed to full-body development including upper-torso integration and lower kinematic system programming for locomotion control</li>
+                            <li>Represented both HART and HUSL at multiple external events, including a NASA event through the Connecticut Space Consortium, presenting progress on HART2's lower kinematic movement system
+                                <ul>
+                                    <li>Visited high schools and middle schools, creating interactive hands-on experiences for STEM showcases on behalf of both teams</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <h4>Skills and Accomplishments</h4>
+                        <p><strong>Congressional Nomination:</strong> 11th District, NJ, Mikie Sherrill – Naval Academy</p>
+                        <p><strong>Robotics Programming and Hardware:</strong> ROS (Robot Operating System), C++, Python (learning), AutoCAD, SolidWorks, GitHub, Quadcopters, Hexacopters, Octocopters, FPV Drones, PIX4 Flight Controller, Nvidia Jetson, 3D Printing/Modeling, CNC Machining, Lathe</p>
+                        <p><strong>IT and Infrastructure:</strong> AWS, Ubuntu Server, Server Installation and Maintenance, Helpdesk Operations, Security Policy Development, Systems Administration</p>
+                        <p><strong>Leadership and Communication:</strong> Team Building, Project Management, Public Speaking, Technical Documentation, Community Engagement, STEM Outreach, Staff Training and Onboarding</p>
+                    </article>
+                </div>
+                <div class="links"><a href="Sterling-Lloyd-Resume.pdf" download>Download PDF</a></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="go-kart" class="page wide" hidden>
+        <a class="up" href="#home">Back to projects</a>
+        <div class="heading">
+            <h2>Go-kart build</h2>
+            <p>A steel-frame kart from a frame I found on Facebook Marketplace. It started electric, and I have a 9.5 hp gas engine for it now.</p>
+        </div>
+        <!-- The folders and photos are listed in files.js -->
+        <div id="folders"></div>
+        <p id="hint" aria-live="polite"></p>
+        <div id="desk" hidden></div>
+    </section>
+</main>
+
+
+
+<footer class="banner">
+    <img src="photos/hero.svg" alt="Jet flying past an American flag at sunset">
+    <div>
+        <p class="name">Sterling Lloyd</p>
+        <p>Projects, builds and updates</p>
+    </div>
+</footer>
+
+<!-- ELECTRICAL BREAKDOWN: written in Markdown. ### is a heading, | makes a table, **bold**, ==yellow highlight== -->
+<script type="text/markdown" id="electrical-md">
+### Next electric setup (in progress)
+
+| Part              | What I picked                                     |
+| ----------------- | ------------------------------------------------- |
+| Battery           | HAYAEnergy 48V/52V 20Ah LiFePO4, XT90 plug        |
+| VESC              | FLIPSKY 75100 V2.0                                |
+| Motor             | **Sensorless BLDC blade motor**, 3-wire splice    |
+| Anti-spark switch | Autoro AS100                                      |
+| Chain drive       | 428 chain, 9T to 41T (4.56:1)                     |
+
+### Gas engine
+
+==I have a 9.5 hp engine now, with a torque converter.== I'm learning the install.
+</script>
+
+<script src="files.js"></script>
+<script src="folders.js"></script>
+<script src="projects.js"></script>
+<script>
+// Two views on one page: the project cards, and the go-kart folders.
+// The address decides which one shows: #go-kart or #open-... means the folders
+const projects = document.getElementById('projects');
+const kart = document.getElementById('go-kart');
+
+function showView() {
+    const inKart = location.hash === '#go-kart' || location.hash.startsWith('#open-');
+    projects.hidden = inKart;
+    kart.hidden = !inKart;
+    open = inKart ? fromAddress() : [];
+    drawAll();
+}
+
+window.addEventListener('hashchange', () => {
+    showView();
+    const page = kart.hidden ? projects : kart;
+    page.classList.remove('enter');
+    void page.offsetWidth;            // lets the slide-in play again
+    page.classList.add('enter');
+    window.scrollTo(0, 0);
+});
+showView();
+</script>
+</body>
+</html>
